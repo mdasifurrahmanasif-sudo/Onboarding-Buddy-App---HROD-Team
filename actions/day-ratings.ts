@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getMyRatings } from "@/lib/data/day-ratings";
 import { CHECKIN_MOODS, latestCheckinDay } from "@/lib/day-ratings";
@@ -19,7 +18,7 @@ export async function saveDayRating(day: number, rating: number): Promise<{ ok: 
   const { error } = await createAdminClient()
     .from("day_ratings")
     .upsert({ enroll_number: enroll, day_number: day, rating, rated_at: new Date().toISOString() });
-  revalidatePath("/ratings");
+  // No revalidatePath: it re-rendered the page mid-dialog and unmounted it before the "share" step. The dialog refreshes on close.
   return { ok: !error };
 }
 

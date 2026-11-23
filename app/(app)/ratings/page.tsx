@@ -69,6 +69,7 @@ export default async function RatingsPage() {
                 <div className="flex items-center gap-1.5">
                   <span className="text-[24px] leading-none">{face(r.rating).emoji}</span>
                   <span className="text-[12.5px] font-semibold text-muted">{face(r.rating).label}</span>
+                  {w && <RateDayButton day={d} edit />}
                 </div>
               ) : w ? (
                 <RateDayButton day={d} />

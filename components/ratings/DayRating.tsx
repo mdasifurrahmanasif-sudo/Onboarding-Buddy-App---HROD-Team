@@ -141,13 +141,24 @@ export function DayRatingPrompt({ day }: { day: number | null }) {
 }
 
 /** "Rate" button for a missed day on the ratings page. */
-export function RateDayButton({ day }: { day: number }) {
+export function RateDayButton({ day, edit }: { day: number; edit?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="rounded-lg bg-green px-3 py-1.5 font-en text-[12.5px] font-bold text-white">
-        Rate Day {day}
-      </button>
+      {edit ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label={`Edit Day ${day} rating`}
+          className="ml-1 rounded-lg border border-line px-2.5 py-1 font-en text-[12px] font-semibold text-text"
+        >
+          Edit
+        </button>
+      ) : (
+        <button type="button" onClick={() => setOpen(true)} className="rounded-lg bg-green px-3 py-1.5 font-en text-[12.5px] font-bold text-white">
+          Rate Day {day}
+        </button>
+      )}
       {open && <RatingDialog day={day} onClose={() => setOpen(false)} />}
     </>
   );
