@@ -17,7 +17,12 @@ export const getAuthUser = cache(async () => {
 
 export const getProfile = cache(async () => {
   const supabase = await createClient();
-  return supabase.from("profiles").select("full_name, enroll_number").single();
+  const {
+    data: { user },
+  } = await getAuthUser();
+  if (!user) return { data: null, error: null };
+  // Filter by id: admins can read many profiles under RLS, and an unfiltered .single() then returns no row (no name).
+  return supabase.from("profiles").select("full_name, enroll_number").eq("id", user.id).single();
 });
 
 export const getEmployee = cache(async () => {
