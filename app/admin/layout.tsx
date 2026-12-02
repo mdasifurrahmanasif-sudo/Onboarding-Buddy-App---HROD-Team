@@ -25,6 +25,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       title: "People",
       links: [
         { href: "/admin/people", label: "People" },
+        { href: "/admin/progress", label: "Progress" },
         { href: "/admin/ratings", label: "Experience" },
       ],
     },
