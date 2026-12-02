@@ -17,6 +17,7 @@ export function LoginForm() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const googleError = GOOGLE_ERRORS[useSearchParams().get("error") ?? ""];
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -76,6 +77,14 @@ export function LoginForm() {
         </div>
       )}
 
+      <div className="mb-4 rounded-input bg-info-bg px-4 py-3 text-[13px] font-medium text-info-tx">
+        <p className="font-bold">প্রথমবার লগইন করছেন?</p>
+        <p className="mt-1">
+          আপনার এনরোল নম্বর দিন এবং নিজের পছন্দমতো একটি পাসওয়ার্ড লিখুন। এই পাসওয়ার্ডটিই আপনার পাসওয়ার্ড হিসেবে সেভ হবে, পরের বার এটি দিয়েই লগইন করবেন।
+        </p>
+        <p className="mt-1">Google দিয়ে লগইন করা যাবে প্রথম লগইনের পরে।</p>
+      </div>
+
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
           <label htmlFor="enrollNumber" className="mb-1.5 block font-en text-[13px] font-semibold text-text">
@@ -96,19 +105,27 @@ export function LoginForm() {
           <label htmlFor="password" className="mb-1.5 block font-en text-[13px] font-semibold text-text">
             Password
           </label>
+          <div className="relative">
           <input
             id="password"
             name="password"
-            type="password"
+            type={showPassword ? "text" : "password"}
             required
             autoComplete="current-password"
             placeholder="আপনার পাসওয়ার্ড"
-            className="w-full rounded-input border border-line bg-card px-4 py-3.5 font-en text-[15px] text-text outline-none placeholder:text-muted focus:border-green"
+            className="w-full rounded-input border border-line bg-card px-4 py-3.5 font-en text-[15px] text-text outline-none placeholder:text-muted focus:border-green pr-20"
           />
+          <button
+            type="button"
+            onClick={() => setShowPassword((v) => !v)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-pressed={showPassword}
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 font-bn text-[13px] font-semibold text-green-dark"
+          >
+            {showPassword ? "লুকান" : "দেখুন"}
+          </button>
+          </div>
           <p className="mt-1.5 text-[12px] font-medium text-muted">
-            প্রথমবার লগইন করলে এই পাসওয়ার্ডটিই ভবিষ্যতের জন্য সেট হয়ে যাবে।
-          </p>
-          <p className="mt-1 text-[12px] font-medium text-muted">
             পাসওয়ার্ড অবশ্যই কমপক্ষে ৮ অক্ষরের হতে হবে।
           </p>
         </div>
